@@ -1,0 +1,55 @@
+{
+  "name": "uz-job-tracker-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for a job search in Uzbekistan: track vacancies in local SQLite, convert salaries with Central Bank of Uzbekistan rates, and draft tailored cover letters from your resume.",
+  "author": "Dilshodjon Ismoilov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dilshodismoilov/uz-job-tracker-mcp.git"
+  },
+  "homepage": "https://github.com/dilshodismoilov/uz-job-tracker-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/dilshodismoilov/uz-job-tracker-mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "uz-job-tracker-mcp": "dist/index.js"
+  },
+  "main": "dist/server.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "job-search",
+    "uzbekistan",
+    "tashkent",
+    "sqlite",
+    "cover-letter"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
